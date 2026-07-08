@@ -1,0 +1,124 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
+  --color-rose: var(--rose);
+  --color-rose-deep: var(--rose-deep);
+
+  --shadow-soft: 0 12px 40px -12px color-mix(in oklab, var(--rose-deep) 25%, transparent);
+  --shadow-lift: 0 24px 60px -20px color-mix(in oklab, var(--rose-deep) 40%, transparent);
+  --gradient-hero: linear-gradient(135deg, oklch(0.94 0.04 20 / 0.6), oklch(0.85 0.09 25 / 0.55));
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.985 0.008 30);
+  --foreground: oklch(0.22 0.03 25);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.03 25);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.03 25);
+  --primary: oklch(0.55 0.13 25);
+  --primary-foreground: oklch(0.985 0.008 30);
+  --secondary: oklch(0.94 0.03 25);
+  --secondary-foreground: oklch(0.28 0.05 25);
+  --muted: oklch(0.95 0.02 30);
+  --muted-foreground: oklch(0.5 0.03 25);
+  --accent: oklch(0.88 0.07 25);
+  --accent-foreground: oklch(0.25 0.05 25);
+  --destructive: oklch(0.58 0.22 25);
+  --destructive-foreground: oklch(0.985 0.008 30);
+  --border: oklch(0.9 0.02 25);
+  --input: oklch(0.92 0.02 25);
+  --ring: oklch(0.65 0.1 25);
+
+  --rose: oklch(0.85 0.08 20);
+  --rose-deep: oklch(0.5 0.12 25);
+  --whatsapp: oklch(0.6 0.15 150);
+  --whatsapp-foreground: oklch(0.99 0 0);
+}
+
+.dark {
+  --background: oklch(0.18 0.02 25);
+  --foreground: oklch(0.96 0.01 30);
+  --card: oklch(0.22 0.02 25);
+  --card-foreground: oklch(0.96 0.01 30);
+  --popover: oklch(0.22 0.02 25);
+  --popover-foreground: oklch(0.96 0.01 30);
+  --primary: oklch(0.85 0.08 20);
+  --primary-foreground: oklch(0.2 0.03 25);
+  --secondary: oklch(0.28 0.03 25);
+  --secondary-foreground: oklch(0.96 0.01 30);
+  --muted: oklch(0.28 0.02 25);
+  --muted-foreground: oklch(0.7 0.02 25);
+  --accent: oklch(0.35 0.05 25);
+  --accent-foreground: oklch(0.96 0.01 30);
+  --destructive: oklch(0.65 0.2 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.7 0.08 25);
+  --rose: oklch(0.7 0.1 22);
+  --rose-deep: oklch(0.5 0.12 25);
+  --whatsapp: oklch(0.6 0.15 150);
+  --whatsapp-foreground: oklch(0.99 0 0);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@utility reveal-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@utility card-hover {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+}
